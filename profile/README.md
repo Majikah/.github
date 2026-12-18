@@ -2,307 +2,170 @@
 
 ![Majikah logo](https://github.com/user-attachments/assets/af9d998f-a482-4a79-8633-6f954a440028)
 
-> **Post-quantum security and software, built around digital trust.**
+> **Software and cryptographic infrastructure for a more verifiable digital world.**
 
-**Majikah Solutions OPC** is a Philippine software and cryptographic technology company building privacy-first products, practical security infrastructure, and bespoke digital solutions for individuals, creators, developers, businesses, and organizations.
+**Majikah Solutions OPC** is a Philippine software and cryptographic technology company building privacy-first applications, reusable developer foundations, and security-conscious digital systems.
 
-We build tools for digital signing and verification, private communication, cryptographic identity, verifiable online presence, and business workflows. Our work connects products people can use, reusable foundations developers can inspect and integrate, and tailored engineering for organizations.
+We work across digital signing and verification, encrypted files and communication, cryptographic identity, signed web claims, trusted timestamps, and verifiable records. We build products people can use and the underlying libraries, protocols, and integrations developers can build on.
 
-[**Explore Majikah**](https://majikah.solutions) · [**About the company**](https://majikah.solutions/about) · [**Developer portal**](https://developers.majikah.solutions) · [**Contact us**](mailto:business@majikah.solutions)
+[**Company website**](https://majikah.solutions) · [**About Majikah**](https://majikah.solutions/about) · [**Developer portal**](https://developers.majikah.solutions) · [**Contact**](mailto:business@majikah.solutions)
 
-[![Majik Key technical whitepaper](https://img.shields.io/badge/Technical%20Whitepaper-Zenodo-1682D4?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23208491)
-[![Public GitHub organization](https://img.shields.io/badge/GitHub-Public%20Repositories-181717?logo=github&logoColor=white)](https://github.com/orgs/Majikah/repositories)
-[![npm packages](https://img.shields.io/badge/npm-@majikah-CB3837?logo=npm&logoColor=white)](https://www.npmjs.com/~majikah)
-
----
-
-## Official startup recognition
-
-On **November 22, 2026**, Majikah Solutions OPC was recognized as a **Qualified Startup Business** under the Philippine Innovative Startup Act (Republic Act No. 11337), following verification by the ISA Review Committee. The Department of Information and Communications Technology issued the company's Certificate of Startup Registration, control number **ISA-2026-00024**, valid for one year from issuance.
-
-This is a **company-level startup recognition**. It is not a government endorsement of an individual Majikah product, a product certification, a software security audit, or an automatic award of grants, subsidies, or other benefits.
-
-- [View the company's Startup Philippines profile](https://startup.gov.ph/startups/view/?id=6a71f10688cff71ca40b9fcf)
-- [Verify Certificate ISA-2026-00024](https://startup.gov.ph/verify/ISA-2026-00024)
-- [Read the recognition announcement](https://majikah.solutions/articles/majikah-startup-registration-philippines)
+[![GitHub](https://img.shields.io/badge/GitHub-Open%20Source-181717?logo=github&logoColor=white)](https://github.com/orgs/Majikah/repositories)
+[![npm](https://img.shields.io/badge/npm-%40majikah-CB3837?logo=npm&logoColor=white)](https://www.npmjs.com/~majikah)
+[![Technical whitepaper](https://img.shields.io/badge/Technical%20Whitepaper-Zenodo-1682D4?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23208491)
 
 ---
 
-## What we do
+## What we build
 
-Majikah brings together three connected areas of work:
-
-| Area | What it means |
+| Focus | What it covers |
 |---|---|
-| **Software products** | Applications for digital signing, file verification, private communication, cryptographic identity, verifiable online presence, and business workflows. **Majik Signature is our flagship product.** |
-| **Cryptographic technology** | Shared key architecture, cryptographic libraries, developer SDKs, file formats, and service integrations built around established standards. |
-| **Bespoke software engineering** | Custom websites, web and desktop applications, APIs, integrations, workflow tools, and security-focused infrastructure for clients. |
+| **Digital trust** | Content signing, verification, file integrity, multi-party signing, timestamps, and verifiable records. |
+| **Cryptographic foundations** | Key management, hybrid and post-quantum cryptography, encrypted containers, protocol specifications, and developer SDKs. |
+| **Identity and provenance** | Cryptographic identity profiles, signed URL claims, key-bound attestations, and public verification. |
+| **Privacy-first applications** | Secure messaging, encrypted file workflows, and business tools designed around user control. |
+| **Bespoke engineering** | Web and desktop applications, APIs, integrations, and workflow systems for organizations. |
 
-Our purpose is to make digital trust practical and accessible. We aim to build useful, privacy-first software and cryptographic infrastructure that helps people and organizations protect digital work, verify authenticity, and retain control.
+**Majik Signature is our flagship product.** The wider ecosystem is built from reusable foundations rather than isolated product-specific cryptographic implementations.
 
-## Flagship product — [Majik Signature](https://majikah.solutions/products/majik-signature)
+## The modern Majikah architecture
 
-[![Majik Signature product preview](https://github.com/user-attachments/assets/781bb778-9535-4b1f-bbc5-820550ecc864)](https://signature.majikah.solutions)
+The core repositories have undergone coordinated major-version migrations and modernization across TypeScript, Rust, protocol formats, clients, and desktop integrations. The current architecture emphasizes explicit protocol versioning, algorithm agility, strict compatibility boundaries, and native implementations for performance-sensitive workflows.
 
-**Sign it. Share it. Verify it.**
+The protocol versions are intentionally independent. **“V2” is not a blanket version number for every format**: Signature and MUID use V2, encrypted file containers use MJKB V4, and encrypted message envelopes use MJKMSG V1.
 
-Majik Signature is a digital signing and file-verification application for documents, PDFs, Office files, images, audio, video, source code, archives, and other digital assets. Its hybrid signature combines **Ed25519** with **ML-DSA-87 (NIST FIPS 204)**; both signatures must verify.
-
-Core signing and verification are designed to run locally on the user's device. Files do not need to be uploaded just to be signed or verified, private signing keys remain local, and core offline use does not require an account or an internet connection.
-
-### What it supports
-
-- **Local signing and verification.** Verify signed content using public keys without access to the signer's private key.
-- **Embedded and detached signatures.** Keep signature data with supported file formats or use a separate `.mjksig` signature envelope.
-- **Folder manifests.** Use `.mjksmap` to represent and verify signed folder contents.
-- **Multi-party signing and SignRoom.** Support signer allowlists, participant workflows, collaboration, visual stamps and revisions, audit evidence, and retention-oriented archives.
-- **Native Rust foundation.** Majik Signature 1.0.0 moved key management, signing, verification, and file-processing operations onto a native Rust foundation, with zeroization-aware secret handling and native file workflows.
-- **Automation paths.** The `mjksig` CLI and `mjksig-mcp` expose signing requests, verification, key/contact operations, and timestamp-related workflows. The documented local named-pipe bridge to the desktop app is Windows-specific; operations that create signatures or seals still require explicit in-app approval.
-- **Optional trust services.** Trusted Timestamps can provide independently verifiable evidence of signing time. Majik Notary can anchor a sealed content hash on Solana Mainnet; the original file is not sent to the chain.
-
-**Try it or explore the implementation:**
-
-| Resource | Link |
-|---|---|
-| Web application | [signature.majikah.solutions](https://signature.majikah.solutions) |
-| Product information | [Majik Signature](https://majikah.solutions/products/majik-signature) |
-| Product documentation | [Signing, verification, SignRoom, CLI/MCP, and more](https://majikah.solutions/products/majik-signature/docs) |
-| Desktop downloads | [Latest Windows and Linux releases](https://github.com/Majikah/majik-signature-desktop-releases/releases/latest) |
-| TypeScript source | [github.com/Majikah/majik-signature](https://github.com/Majikah/majik-signature) |
-| Rust implementation | [github.com/Majikah/majik-signature-rs](https://github.com/Majikah/majik-signature-rs) |
-| IANA file media type | [application/vnd.majikah.mjksig](https://www.iana.org/assignments/media-types/application/vnd.majikah.mjksig) |
-| IANA folder-map media type | [application/vnd.majikah.mjksmap](https://www.iana.org/assignments/media-types/application/vnd.majikah.mjksmap) |
-
-The `.mjksig` and `.mjksmap` media types are registered with IANA. Optional services such as trusted timestamping and notarization have separate usage terms; consult the product pages for current availability and details.
-
----
-
-## The Majikah product ecosystem
-
-Majik Signature is the flagship. Other products address connected needs and share cryptographic foundations where appropriate.
-
-| Product | What it is | Explore |
+| Foundation | Current generation | Purpose |
 |---|---|---|
-| **[Majik Message](https://majikah.solutions/products/majik-message)** | Private messaging built around cryptographic identity, with post-quantum key encapsulation, encrypted file sharing, and voice communication. | [Web app](https://message.majikah.solutions) · [Source](https://github.com/Majikah/majik-message) |
-| **[Majik Buwiz](https://majikah.solutions/products/majik-buwiz)** | Offline-first invoice management for Windows, with cryptographic integrity built into invoice workflows. | [Product information](https://majikah.solutions/products/majik-buwiz) |
-| **[Majik Universal ID](https://majikah.solutions/products/majik-universal-id)** | A cryptographic identity profile associated with a Majik Key account and its signing keys. Optional identity verification adds a separate real-world identity signal. | [Public identity profiles](https://id.majikah.solutions) · [Source](https://github.com/Majikah/majik-universal-id) |
-| **[Majik SLink](https://majikah.solutions/products/majik-slink)** | Signed claims associating a cryptographic identity with a public URL, for ownership, attribution, or reference use cases. | [SLink](https://slink.majikah.solutions) · [Source](https://github.com/Majikah/majik-slink) |
+| **[Majik Key](https://github.com/Majikah/majik-key)** | TypeScript 1.4 / Rust 1.4 | Shared cryptographic account, deterministic key derivation, namespaced key registry, encrypted key storage, and recovery. |
+| **[Majik Signature](https://github.com/Majikah/majik-signature)** | Protocol V2 | Algorithm-agile content signing and public-key verification, detached and embedded signatures, multi-party policies, and signed batch manifests. |
+| **[Majik File](https://github.com/Majikah/majik-file)** | MJKB V4 | Post-quantum encrypted file containers with chunked processing and an authenticated final manifest. |
+| **[Majik Envelope](https://github.com/Majikah/majik-envelope)** | MJKMSG V1 | Hybrid encrypted message envelopes, selectable KEM profiles, and multi-recipient delivery. |
+| **[Majik Universal ID](https://github.com/Majikah/majik-universal-id)** | Protocol V2 | Cryptographically anchored identity profiles, versioned public-key sets, attestations, and encrypted private information. |
+| **[Majik SLink](https://github.com/Majikah/majik-slink)** | SDK 2.x | Signed claims that associate a cryptographic identity with a canonical public URL. |
+| **[Majik Notary](https://github.com/Majikah/majik-notary)** | SDK 1.x | Chain-agile anchoring and verification of sealed content hashes through pluggable chain adapters. |
 
-Product availability, supported platforms, and feature maturity can vary. Each product's official page, documentation, and release notes are the source of truth for its current status.
+### Protocol and compatibility model
 
----
+- **Majik Signature V2** is the default for new signing operations. Its default profile is hybrid **Ed25519 + ML-DSA-87 (FIPS 204)**. The version-aware verifier handles declared protocol versions; failed V2 verification is not silently retried as V1.
+- **MJKB V4** is the default for new Majik File containers. It uses deterministic CBOR metadata, **ML-KEM-768**, HKDF-SHA-256, and AES-256-GCM with chunked encrypted records and an authenticated final manifest. Existing MJKB V1–V3 files remain readable.
+- **MJKMSG V1** is the current Majik Envelope writer. Its default hybrid key-establishment profile combines **ML-KEM-768 + X25519**, followed by HKDF-SHA-256 and AES-256-GCM. Historical MJKMSG V3 envelopes remain readable through a compatibility adapter.
+- **MUID V2** is the default for new identity creation and verification. The package retains an explicit V1 compatibility API; loading a historical identity does not silently re-sign or rewrite it.
+- **Majik Key** provides one recoverable account model with a namespaced registry for classical and post-quantum keys. Its standard core set includes X25519, Ed25519, ML-KEM-768, and ML-DSA-87, with additional algorithms available through the registry and supported profiles.
 
-## The shared cryptographic foundation — [Majik Key](https://github.com/Majikah/majik-key)
+This separation allows each format to evolve on its own schedule while preserving deliberate compatibility with earlier data. Consult each repository's specification, API reference, changelog, and security notes for exact behavior and migration guidance.
 
-Majik Key is the shared cryptographic identity library used across parts of the ecosystem. It derives classical and post-quantum keys from a BIP-39 mnemonic and protects stored private-key material using authenticated encryption and passphrase-based key derivation.
+## TypeScript SDKs
 
-The default core key set includes:
+The following public packages provide the TypeScript foundations and higher-level application clients. The npm links show the current published package pages.
 
-| Key identifier | Algorithm | Role |
+| Package | What it provides |
+|---|---|
+| [@majikah/majik-key](https://www.npmjs.com/package/@majikah/majik-key) · [Source](https://github.com/Majikah/majik-key) | Shared account and cryptographic key management. |
+| [@majikah/majik-signature](https://www.npmjs.com/package/@majikah/majik-signature) · [Source](https://github.com/Majikah/majik-signature) | Signature protocol V2, verification, file handlers, detached envelopes, manifests, and CLI. |
+| [@majikah/majik-file](https://www.npmjs.com/package/@majikah/majik-file) · [Source](https://github.com/Majikah/majik-file) | MJKB V4 encrypted file containers and streaming workflows. |
+| [@majikah/majik-envelope](https://www.npmjs.com/package/@majikah/majik-envelope) · [Source](https://github.com/Majikah/majik-envelope) | MJKMSG encrypted message envelopes. |
+| [@majikah/majik-universal-id](https://www.npmjs.com/package/@majikah/majik-universal-id) · [Source](https://github.com/Majikah/majik-universal-id) | MUID V2 identity and verification protocol. |
+| [@majikah/majik-slink](https://www.npmjs.com/package/@majikah/majik-slink) · [Source](https://github.com/Majikah/majik-slink) | Signed URL claims and identity-to-resource attestations. |
+| [@majikah/majik-notary](https://www.npmjs.com/package/@majikah/majik-notary) · [Source](https://github.com/Majikah/majik-notary) | Blockchain anchoring for sealed signature records. |
+| [@majikah/majik-key-client](https://www.npmjs.com/package/@majikah/majik-key-client) · [Source](https://github.com/Majikah/majik-key-client) | Shared account state and client-side key-management workflows. |
+| [@majikah/majik-signature-client](https://www.npmjs.com/package/@majikah/majik-signature-client) · [Source](https://github.com/Majikah/majik-signature-client) | Higher-level Signature V2 and V1-compatibility client, contacts, history, stamps, and backups. |
+
+Supporting public libraries include [Majik Contact](https://github.com/Majikah/majik-contact), [Majik Bytes](https://github.com/Majikah/majik-bytes), [Majik CJSON](https://github.com/Majikah/majik-cjson), [Majik BIP-39](https://github.com/Majikah/majik-bip-39), and [Majik API](https://github.com/Majikah/majik-api).
+
+## Rust and native application stack
+
+Core cryptographic capabilities are also implemented in Rust, with native client layers and Tauri v2 integrations for desktop applications.
+
+| Repository | Role |
+|---|---|
+| [majik-key-rs](https://github.com/Majikah/majik-key-rs) | Native Rust implementation of the Majik Key account and multi-algorithm key model. |
+| [majik-signature-rs](https://github.com/Majikah/majik-signature-rs) | Rust implementation of algorithm-agile signing and verification, including post-quantum signature families. |
+| [majik-file-rust](https://github.com/Majikah/majik-file-rust) | Native MJKB V4 encrypted file engine. |
+| [majik-key-client-rs](https://github.com/Majikah/majik-key-client-rs) | Rust account/session client and repository abstractions. |
+| [majik-signature-client-rs](https://github.com/Majikah/majik-signature-client-rs) | High-level signing client, persistence, contacts, and bounded-memory streaming. |
+| [tauri-plugin-majik-signature-client](https://github.com/Majikah/tauri-plugin-majik-signature-client) | Tauri v2 plugin exposing native signature-client capabilities to application webviews. |
+| [majik-signature-client-tauri](https://github.com/Majikah/majik-signature-client-tauri) | Typed TypeScript facade for the Tauri signature plugin. |
+| [majik-key-client-tauri](https://github.com/Majikah/majik-key-client-tauri) | Tauri-facing key and account client integration. |
+
+The Rust and TypeScript repositories have independent release cycles. Check each project's release notes and compatibility documentation before upgrading a dependent application.
+
+## Products
+
+Majikah's products apply the shared foundations to practical workflows.
+
+| Product | What it does | Explore |
 |---|---|---|
-| `classic:x25519` | X25519 | Classical key agreement |
-| `classic:ed25519` | Ed25519 | Classical digital signatures |
-| `pq:ml-kem-768` | ML-KEM-768 — NIST FIPS 203 | Post-quantum key encapsulation |
-| `pq:ml-dsa-87` | ML-DSA-87 — NIST FIPS 204 | Post-quantum digital signatures |
+| **[Majik Signature](https://majikah.solutions/products/majik-signature)** | Digital signing and file verification for documents, PDFs, Office files, images, audio, video, source code, and other digital assets. Includes multi-party signing workflows through SignRoom. | [Web app](https://signature.majikah.solutions) · [Documentation](https://majikah.solutions/products/majik-signature/docs) · [Desktop releases](https://github.com/Majikah/majik-signature-desktop-releases/releases/latest) |
+| **[Majik Message](https://majikah.solutions/products/majik-message)** | Private communication built around cryptographic identity, encrypted messaging, and file sharing. | [Web app](https://message.majikah.solutions) · [Source](https://github.com/Majikah/majik-message) |
+| **[Majik Universal ID](https://majikah.solutions/products/majik-universal-id)** | Cryptographic identity profiles and public verification. | [Public identity profiles](https://id.majikah.solutions) · [Source](https://github.com/Majikah/majik-universal-id) |
+| **[Majik SLink](https://majikah.solutions/products/majik-slink)** | Signed public-link claims for ownership, attribution, and reference use cases. | [SLink](https://slink.majikah.solutions) · [Source](https://github.com/Majikah/majik-slink) |
+| **[Majik Buwiz](https://majikah.solutions/products/majik-buwiz)** | Offline-first invoicing and business workflows for Windows. | [Product information](https://majikah.solutions/products/majik-buwiz) |
 
-The Rust implementation brings this account model into native Rust applications. A user-controlled identity can support multiple applications rather than requiring an unrelated key set for every product.
+Availability and feature maturity vary by product and platform. The official product pages, documentation, and release notes are the source of truth for current availability.
 
-- [TypeScript library](https://github.com/Majikah/majik-key)
-- [Rust library](https://github.com/Majikah/majik-key-rs)
-- [npm package](https://www.npmjs.com/package/@majikah/majik-key)
-- [Crate documentation](https://docs.rs/majik-key)
-- [Technical whitepaper](https://doi.org/10.5281/zenodo.23208491)
-- [Whitepaper overview](https://majikah.solutions/articles/majik-key-whitepaper)
+## Standards and portable formats
 
-> **Protect your recovery phrase.** A BIP-39 mnemonic is a high-value secret. Anyone who obtains it may be able to recreate the associated keys. Keep it offline, never share it, and never paste it into a website or commit it to source control.
+We build on published cryptographic standards and publish versioned formats so that signatures, encrypted data, and identity artifacts can be independently inspected and verified with the appropriate implementation and trust material.
 
----
+| Format | Media type | Purpose |
+|---|---|---|
+| .mjksig | [application/vnd.majikah.mjksig](https://www.iana.org/assignments/media-types/application/vnd.majikah.mjksig) | Portable detached signature envelope. |
+| .mjksmap | [application/vnd.majikah.mjksmap](https://www.iana.org/assignments/media-types/application/vnd.majikah.mjksmap) | Signed folder and batch manifest. |
+| .mjkmsg | [application/vnd.majikah.mjkmsg](https://www.iana.org/assignments/media-types/application/vnd.majikah.mjkmsg) | Encrypted message envelope. |
+| .muid | [application/vnd.majikah.muid](https://www.iana.org/assignments/media-types/application/vnd.majikah.muid) | Portable cryptographic identity artifact. |
+| .mjkb | [application/vnd.majikah.bundle](https://www.iana.org/assignments/media-types/application/vnd.majikah.bundle) | Encrypted Majik Binary Container. |
 
-## Open-source projects and developer foundations
+Relevant standardized primitives include **ML-KEM (FIPS 203)**, **ML-DSA (FIPS 204)**, and **SLH-DSA (FIPS 205)**, alongside established classical algorithms and authenticated encryption. Algorithm availability depends on the protocol, implementation, and selected profile.
 
-Majikah publishes selected libraries, SDKs, specifications, and implementation resources. The organization also maintains application clients, language-specific implementations, and service integrations.
+## Developer resources
 
-### Cryptographic, data, and product libraries
+- [Developer portal](https://developers.majikah.solutions) — API documentation and developer resources.
+- [OpenAPI reference](https://developers.majikah.solutions/openapi/docs) — public service API specification.
+- [API Early Access](https://developers.majikah.solutions/early-access) — application path for production API access.
+- [Documentation hub](https://majikah.solutions/docs) — product and technical guides.
+- [Majik Key technical whitepaper](https://doi.org/10.5281/zenodo.23208491) — architecture and cryptographic identity design.
+- [All public repositories](https://github.com/orgs/Majikah/repositories) — source, specifications, examples, and release history.
+- [Published npm packages](https://www.npmjs.com/~majikah) — TypeScript packages.
 
-| Repository | Purpose |
-|---|---|
-| [`majik-key`](https://github.com/Majikah/majik-key) | TypeScript cryptographic identity, key derivation, and encrypted key storage. |
-| [`majik-signature`](https://github.com/Majikah/majik-signature) | TypeScript hybrid signing, file verification, signature envelopes, multi-party signing, and sealing. |
-| [`majik-envelope`](https://github.com/Majikah/majik-envelope) | Multi-recipient encrypted envelope primitives built around post-quantum key encapsulation. |
-| [`majik-file`](https://github.com/Majikah/majik-file) | Encrypted file container and related file workflows. |
-| [`majik-message`](https://github.com/Majikah/majik-message) | Messaging domain and protocol implementation. |
-| [`majik-universal-id`](https://github.com/Majikah/majik-universal-id) | Cryptographic identity data model and verification workflows. |
-| [`majik-slink`](https://github.com/Majikah/majik-slink) | Signed URL claims and identity-to-resource association. |
-| [`majik-invoice`](https://github.com/Majikah/majik-invoice) | TypeScript invoice domain model and optional cryptographic envelope. |
+For local TypeScript development, start with the key and signature foundations:
 
-### Rust and native application stack
-
-| Repository | Purpose |
-|---|---|
-| [`majik-key-rs`](https://github.com/Majikah/majik-key-rs) | Native Rust implementation of the Majik Key account and cryptographic identity model. |
-| [`majik-signature-rs`](https://github.com/Majikah/majik-signature-rs) | Rust implementation of hybrid signing and verification, designed for interoperability with the TypeScript implementation. |
-| [`majik-signature-client-rs`](https://github.com/Majikah/majik-signature-client-rs) | Higher-level Rust client for key/account workflows, signing, contacts, stamps, logs, and backup/restore. |
-| [`tauri-plugin-majik-signature-client`](https://github.com/Majikah/tauri-plugin-majik-signature-client) | Tauri v2 plugin exposing the Rust signature client through typed commands and events. |
-| [`majik-signature-client-tauri`](https://github.com/Majikah/majik-signature-client-tauri) | TypeScript facade over the Tauri plugin for desktop application integration. |
-| [`majik-file-rust`](https://github.com/Majikah/majik-file-rust) | Rust implementation of the encrypted `.mjkb` file container using ML-KEM-768 and AES-256-GCM. |
-
-### Service integrations
-
-| Repository | Purpose |
-|---|---|
-| [`majikah-sdk`](https://github.com/Majikah/majikah-sdk) | Official TypeScript SDK for Majikah public services, including MUID, Trusted Timestamping, SLink, and file notarization. |
-| [`majik-notary`](https://github.com/Majikah/majik-notary) | Blockchain anchoring and on-chain verification for sealed-file hashes. |
-
-These projects have different release cycles, dependencies, and maturity levels. Each repository is the source of truth for installation instructions, licensing, API stability, changelogs, and security guidance. Public source code supports inspection; it is not, by itself, an independent security audit.
-
-### Start building
-
-For local TypeScript cryptographic workflows:
-
-```bash
+\`\`\`bash
 npm install @majikah/majik-key @majikah/majik-signature
-```
+\`\`\`
 
-For API-backed integrations:
+See the [Majik Signature API reference](https://github.com/Majikah/majik-signature/blob/main/API_REFERENCE.md) and [Majik Key documentation](https://github.com/Majikah/majik-key) for complete examples and operational guidance.
 
-```bash
-npm install @majikah/sdk
-```
+## Security approach
 
-Browse [all public repositories](https://github.com/orgs/Majikah/repositories) or [published npm packages](https://www.npmjs.com/~majikah).
+We aim to make security understandable, inspectable, and appropriately bounded.
 
----
+- **Standards-led engineering.** We use published cryptographic standards where applicable and document algorithm and protocol choices.
+- **Explicit versioning.** Readers and writers identify the protocol formats they support. Compatibility paths are deliberate rather than implicit downgrade behavior.
+- **Privacy and local control.** Products are designed to keep sensitive key operations local where their architecture allows it, and to minimize unnecessary disclosure.
+- **Verifiable outcomes.** Signatures, file containers, identity artifacts, and public anchors are designed for independent verification using the relevant specifications and trusted public keys.
+- **Clear trust boundaries.** A cryptographic signature proves that data verifies against a public key; it does not alone prove the real-world identity, authority, intent, or legal capacity of the key holder.
 
-## Developer platform and public API
+Use of NIST-standardized algorithms does **not** mean a Majikah product is NIST-certified. Public source code, test coverage, and a technical whitepaper are not substitutes for an independent security audit of the complete product. Post-quantum algorithms do not protect against compromised devices, malware, exposed recovery phrases, weak passphrases, social engineering, or implementation defects. Review the security notes and threat model for the specific repository and deployment.
 
-The [Majikah Developer Portal](https://developers.majikah.solutions) provides API documentation, an OpenAPI reference, SDK resources, and an application path for production access.
+## About Majikah
 
-The TypeScript SDK connects applications to four public service areas:
+Majikah Solutions OPC is a founder-led Philippine software company. The company was recognized as a **Qualified Startup Business** under the Philippine Innovative Startup Act (Republic Act No. 11337) on November 22, 2026. This is a company-level startup recognition, not a product certification or government endorsement of an individual product.
 
-| Service | What developers can integrate |
-|---|---|
-| **Majik Universal ID** | Resolve public identity profiles and verify signatures against associated public keys. |
-| **Trusted Timestamping** | Request verifiable timestamps for content digests and signed file states. |
-| **Majik SLink** | Create, retrieve, and verify signed claims associated with URLs and content. |
-| **Majik Notary** | Anchor a sealed content hash on-chain without sending the original file. |
-
-**Developer resources:**
-
-- [Apply for API Early Access](https://developers.majikah.solutions/early-access)
-- [OpenAPI reference](https://developers.majikah.solutions/openapi/docs)
-- [TypeScript SDK documentation](https://developers.majikah.solutions/sdk/majikah-sdk/docs)
-- [Public API and SDK guide](https://majikah.solutions/articles/majikah-sdk-launch)
-
-Install the SDK with `npm install @majikah/sdk`. **Production API keys are issued to approved applicants.** Submitting an application does not guarantee approval or immediate access. Cryptographic operations that require private keys are performed locally; the SDK does not upload private signing keys to the Majikah API.
-
----
-
-## Documentation, articles, and technical publications
-
-The official website maintains product guides, technical references, implementation articles, and company announcements.
-
-### Product documentation
-
-Start at the [documentation hub](https://majikah.solutions/docs) or go directly to [Majik Signature documentation](https://majikah.solutions/products/majik-signature/docs).
-
-The documentation currently covers:
-
-- **Majik Signature:** getting started, signing and verification, supported files, PDF signing, contacts and accounts, CLI/MCP, hot folders, notarization, and SignRoom workflows—including participant signing, collaboration, visual stamps and revisions, audit evidence, and retention/archives.
-- **Majik Message:** account management, contacts and invitations, messages, chats, threads, File Vault, cloud storage, and installation.
-- **Majik Universal ID:** identity creation, optional identity verification, public profiles, sharing, embedding, use cases, and file verification.
-- **Majik SLink:** getting started, publishing, managing, and verifying signed claims.
-- **Majik Buwiz:** invoicing, contacts, tax profiles, signing and encryption, exports, exchange workflows, dashboards, and troubleshooting.
-- **Cryptographic primers:** ML-KEM-768, AES-256-GCM, Argon2id, hybrid encryption, fingerprints, and invite keys.
-
-### Recent and useful articles
-
-| Article | Why it matters |
-|---|---|
-| [Majikah Solutions Recognized as a Qualified Startup Business](https://majikah.solutions/articles/majikah-startup-registration-philippines) | Details the company's November 22, 2026 Qualified Startup Business recognition and links to the official Startup Philippines profile and certificate verification. |
-| [Majik Signature 1.0.0: A New Foundation for Digital Trust](https://majikah.solutions/articles/majik-signature-1-0-0-release) | Covers the native Rust foundation, private-key handling, file workflows, and release changes. |
-| [Majik Signature CLI & MCP](https://majikah.solutions/articles/majik-signature-cli-mcp-automation) | Explains desktop-mediated signing automation, explicit approval, and the boundaries around private-key access. |
-| [Majikah Public API & TypeScript SDK](https://majikah.solutions/articles/majikah-sdk-launch) | Introduces the MUID, TSA, SLink, and Majik Notary service APIs and Early Access requirements. |
-| [Majikah Partner Program](https://majikah.solutions/articles/majikah-partner-program) | Explains partner tiers, Trusted Timestamp grants, the application process, and optional benefits. |
-| [Majik Key technical whitepaper](https://majikah.solutions/articles/majik-key-whitepaper) | Describes the shared cryptographic identity foundation and its key architecture. |
-
----
-
-## The Majikah Partner Program
-
-The [Majikah Partner Program](https://partners.majikah.solutions) invites freelancers, independent professionals, creators, consultants, businesses, and communities to explore Majik Signature in real workflows, share feedback, and help make verifiable digital work more accessible.
-
-Standard partner tiers include promotional Trusted Timestamp grants:
-
-| Tier | Standard TSA stamp grant |
-|---|---:|
-| Seed | 1,500 |
-| Partner | 5,000 |
-| Flagship | 20,000 |
-
-These are standard tier amounts, **not guaranteed application rewards**. Applications are reviewed individually; Majikah assigns the final tier and confirms credit issuance separately. Approved partners may also receive promotional codes, eligible TSA top-up discounts, partner resources, or other collaboration opportunities when offered and activated.
-
-[**Apply to become a partner**](https://partners.majikah.solutions) · [**Read the partner program guide**](https://majikah.solutions/articles/majikah-partner-program)
-
----
-
-## How we approach security
-
-We aim to make security understandable without hiding implementation details or overstating what technology can guarantee.
-
-- **Standards-led engineering.** Where post-quantum cryptography is used, relevant components build on published standards such as ML-KEM (FIPS 203) and ML-DSA (FIPS 204).
-- **Privacy and user control.** We design for local-first operation, data minimization, and user-controlled cryptographic identity where the product and use case allow it.
-- **Verifiable outcomes.** Signatures, file formats, and public proofs are designed so results can be checked independently using the appropriate public keys, specifications, and verification tools.
-- **Clear limitations.** We distinguish algorithm standards from product certification, and cryptographic verification from real-world identity or legal authority.
-
-### Security context and limitations
-
-Using a NIST-standardized algorithm does **not** mean a Majikah product is NIST-certified or independently audited. Public source code, a technical whitepaper, test coverage, or third-party website ratings are not substitutes for a full independent security audit of the complete product.
-
-A valid digital signature shows that specific content verifies against a particular public key. It does not, by itself, prove the real-world identity of the key holder, establish that the signer had legal authority, or guarantee that a document is legally valid in every jurisdiction. Verify identity and authority through a trusted process appropriate to your use case.
-
-Post-quantum cryptography addresses specific classes of cryptographic risk; it does not protect against compromised devices, malware, exposed recovery phrases, weak passphrases, social engineering, or implementation defects. Review product-specific threat models and operational guidance before deployment.
-
----
-
-## The company
-
-**Majikah Solutions OPC** is a founder-led Philippine software company based in Mandaluyong City. We develop our own products and cryptographic technology while providing bespoke software engineering for organizations that need practical, security-conscious digital solutions.
-
-The company was founded by **Josef Elijah Fabian (Zelijah), Founder & Lead Developer**. A self-taught software engineer and multidisciplinary creator, he worked professionally in music and creative production before shifting his focus to technology in late 2023. That background informs Majikah's focus on authorship, agreements, approvals, digital identity, and the integrity of creative work.
-
-The [About page](https://majikah.solutions/about) covers the company's purpose, products, founder, business model, partners, and credibility foundations. The [Developer page](https://majikah.solutions/developer) provides more detail about the person designing and building the products.
-
-Our goals are to:
-
-1. Make practical, standards-based security more accessible to individuals, creators, teams, and businesses.
-2. Build reusable cryptographic foundations and developer tools that other products and teams can integrate.
-3. Grow through responsible product adoption and long-term relationships with technology, distribution, research, and institutional partners.
-
----
-
-## Work with us
-
-We welcome conversations with people and organizations interested in practical security and trustworthy digital systems.
-
-- **Developers:** explore source repositories, SDKs, technical publications, API documentation, and the developer portal.
-- **Technology and integration partners:** discuss product integrations, co-development, and complementary infrastructure.
-- **Businesses and organizations:** discuss custom websites, applications, APIs, workflow systems, and security-focused engineering.
-- **Distribution and institutional partners:** explore ways to bring Majikah products and services to relevant communities and markets.
-- **Investors and strategic stakeholders:** contact us to discuss the company's direction, product portfolio, and potential collaboration.
+- [Company profile](https://majikah.solutions/about)
+- [Startup Philippines profile](https://startup.gov.ph/startups/view/?id=6a71f10688cff71ca40b9fcf)
+- [Verify Certificate ISA-2026-00024](https://startup.gov.ph/verify/ISA-2026-00024)
+- [Founder and Lead Developer](https://majikah.solutions/developer)
 
 ## Connect
 
 | | |
 |---|---|
-| **Company website** | [majikah.solutions](https://majikah.solutions) |
-| **About Majikah** | [Company, mission, and founder](https://majikah.solutions/about) |
-| **Flagship product** | [Majik Signature](https://majikah.solutions/products/majik-signature) |
-| **Founder and developer profile** | [The developer behind Majikah](https://majikah.solutions/developer) |
+| **Website** | [majikah.solutions](https://majikah.solutions) |
 | **Developer portal** | [developers.majikah.solutions](https://developers.majikah.solutions) |
-| **Product documentation** | [Documentation hub](https://majikah.solutions/docs) |
+| **Documentation** | [majikah.solutions/docs](https://majikah.solutions/docs) |
 | **Partner program** | [partners.majikah.solutions](https://partners.majikah.solutions) |
-| **Public repositories** | [github.com/Majikah](https://github.com/Majikah) |
-| **npm packages** | [npmjs.com/~majikah](https://www.npmjs.com/~majikah) |
+| **GitHub** | [github.com/Majikah](https://github.com/Majikah) |
+| **npm** | [npmjs.com/~majikah](https://www.npmjs.com/~majikah) |
 | **Business and partnership inquiries** | [business@majikah.solutions](mailto:business@majikah.solutions) |
 | **Founder** | [Josef Elijah Fabian on GitHub](https://github.com/jedlsf) · [thezelijah.world](https://thezelijah.world) |
 
